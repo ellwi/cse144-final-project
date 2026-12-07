@@ -1,10 +1,14 @@
+# CNN Transfer Learning for Image Classification 
 University of California Santa Cruz  
 CSE 144 Applied Machine Learning Final Project  
 Piet Rottinghuis  
-Elina Wilson  
+Elina Wilson
 
-### Trained Model Weights: [Link](https://drive.google.com/file/d/1RwQEFVAAv67fvc7dnA2dMUzoNMN6SHmd/view?usp=sharing)
-### Kaggle submission:
+Numerous convolutional neural network models have been developed and trained for image classification tasks. Because deeper CNN layers encode progressively more generic image features, pretrained models can be leveraged to reduce computational training cost while classifying completely new sets of images. The workflow in this repo classifies images by gradually unfreezing and re-training layers of a pretrained CNN backbone. Using EfficientNetV2-S, we achieved 82.7% accuracy on an assigned dataset containing ~2,000 images (photographs) of 100 classes. 
+
+## Assignment Deliverables
+**Trained Model Weights:** [Link](https://drive.google.com/file/d/1RwQEFVAAv67fvc7dnA2dMUzoNMN6SHmd/view?usp=sharing)
+
 ![kaggle leaderboard screenshot](kaggle_leaderboard.png)
 
 ## How To Use
@@ -44,7 +48,7 @@ This step may take multiple minutes.
 The docker image will contain this repository. When we run it, the training and testing data will exist in /app/data. We will need to
 mount our output directory over the copied version of `./outputs`.
 
-## Training
+### 2. Training
 
 Training runs have config files associated with them which allow you to specify the checkpoint to load, number of unfrozen layers, learning rates, epochs, etc. Fully training a model involves a series of different configs, an example of which is provided in the `2.1.yml` to `2.4.yml` series.
 
@@ -91,7 +95,7 @@ outputs/
 	└── training_plots.png
 ```
 
-### 3. Evaluate on the test data to generate a submission
+### 3. Evaluation and submission generation
 
 Now that the training is complete, we will use the container to evaluate the model on the test data.
 
